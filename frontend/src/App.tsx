@@ -468,9 +468,9 @@ function CheckoutForm({ close, saved }: { close: () => void; saved: () => void }
   const visibleAssets = assets.filter(asset => asset.id === selectedAssetId || `${asset.name} ${asset.accessory_items.map(item => item.name).join(' ')}`.toLowerCase().includes(assetSearch.toLowerCase()))
   return <div className="overlay" role="presentation" onClick={event => { if (event.target === event.currentTarget) close() }}><div className="dialog checkout-dialog" role="dialog" aria-modal="true" aria-label="Create checkout">
     <div className="dialog-head"><h2>Create checkout</h2><button onClick={close} aria-label="Close">×</button></div>
+    {error && <div className="checkout-dialog-error"><Notice>{error}</Notice></div>}
     <form onSubmit={submit} className="checkout-form">
       <div className="dialog-body form-stack">
-        {error && <Notice>{error}</Notice>}
         <section className="intake-section" aria-label="Recipient selection">
           <h3>Recipient <span className="required-mark">*</span></h3>
             {mode === 'existing' && pickedPerson ? <div className="selected-contact"><div><strong>{fullName(pickedPerson.first_name, pickedPerson.last_name)}</strong><small>{pickedPerson.phone}{pickedPerson.recipient_type ? ` · ${pickedPerson.recipient_type}` : ''}</small></div><button type="button" onClick={() => { setPickedPerson(null); setRecipientId(0) }}><X size={15} /> Change</button></div> : <>
